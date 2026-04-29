@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Traitement Client</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        input, textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📩 Traitement Client</h2>
+
+<form method="POST">
+    <input name="nom" placeholder="Nom" required>
+    <input name="telephone" placeholder="Téléphone" required>
+    <textarea name="message" placeholder="Message" required></textarea>
+    <button type="submit">Analyser</button>
+</form>
+
+{% if resultat %}
+<div class="result">
+    <b>Téléphone :</b> {{ resultat.telephone }}<br>
+    <b>Service :</b> {{ resultat.service }}<br>
+    <b>Budget :</b> {{ resultat.budget }} €<br>
+    <b>Status :</b> {{ resultat.status }}<br><br>
+    <b>Réponse :</b><br>
+    <pre>{{ resultat.reponse }}</pre>
+</div>
+{% endif %}
+
+</body>
+</html>
